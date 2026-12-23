@@ -2,10 +2,22 @@
 
 A new Android Studio project in the Knettermans offline XBT wallet suite. This beta builds on the earlier offline generator prototypes and Version 1 project, with a reordered recovery/passphrase layout, BIP39 word suggestions, clipboard actions, and a combined public-wallet QR format intended for import into the Knettermans Watch-Only XBT Wallet.
 
+## Recent updates across the Knettermans Android wallet suite
+
+The latest signed APK release includes important recovery-phrase, watch-only transaction, and QR/PSBT improvements:
+
+- **BIP39 recovery phrase lengths:** **24 words is now the default generation length**, and users can change it to **12, 15, 18, or 21 words**. The apps also accept and validate standard English BIP39 recovery phrases of all five supported lengths, including checksum validation, so existing wallets can be restored.
+- **Automatic UTXO selection in the Watch-Only Wallet:** when creating an unsigned PSBT, users can enter the amount to send and let the app select UTXOs automatically. It selects the oldest available UTXOs first until the amount plus the estimated fee is covered. Manual UTXO selection remains available.
+- **Animated QR export:** unsigned PSBT QR export advances through its frames automatically, with Play/Pause controls and a frame indicator.
+- **Smaller unsigned PSBT QR payloads:** verified full previous transactions are removed where possible to reduce the exported PSBT size and make animated QR transfer more practical.
+- **Signed PSBT QR import:** QR decoding supports the signed PSBT format returned by the offline signer, allowing the signed transaction to be imported back into the Watch-Only Wallet for review and broadcast.
+
+The fee selection for automatic PSBT creation uses a fee rate in sat/vbyte. Review the resulting transaction and fee before signing or broadcasting. Always verify recovery phrases and transaction details carefully.
+
 ## Features
 
-- Generates a 21-word English BIP39 recovery phrase from 224 bits of cryptographically secure random entropy.
-- Validates a manually entered 21-word BIP39 phrase and its checksum before deriving wallet data.
+- Generates a **24-word English BIP39 recovery phrase by default**, using cryptographically secure random entropy. The user can change the word count to 12, 15, 18, or 21 words.
+- Validates manually entered 12-, 15-, 18-, 21-, or 24-word BIP39 recovery phrases and their checksums before deriving wallet data.
 - Optional BIP39 passphrase field is placed directly below the recovery phrase field.
 - Recovery phrase entry has the same prefix-based BIP39 English word suggestion behavior as the Knettermans XBT Signer: type at least two letters of a word and choose from matching canonical words. Suggestions are drawn from the bundled `embit` BIP39 English list.
 - Derives the BIP32 master fingerprint, BIP84 account xpub at `m/84'/0'/0'`, and native SegWit receiving addresses at `m/84'/0'/0'/0/index`.
@@ -38,7 +50,7 @@ The QR contains public wallet information only. The recovery phrase and BIP39 pa
 - Copying the recovery phrase intentionally exposes it to the Android clipboard temporarily. Clipboard clearing is best-effort and occurs after 60 seconds if the copied phrase is still the current clipboard item. Clipboard managers, keyboards, and operating-system behavior may retain or synchronize clipboard contents; use a trusted offline device and disable clipboard history/sync.
 - QR codes contain only public data (address, xpub, fingerprint, or the combined xpub/fingerprint JSON). No private key or recovery phrase is exported by QR.
 - Master fingerprint is the HASH160 fingerprint of the BIP32 master public key, calculated from the BIP39 seed including the optional passphrase.
-- The 21-word phrase represents 224-bit entropy plus the BIP39 checksum. Validate and independently verify the derived fingerprint and first receiving address with a second trusted implementation before relying on funds.
+- BIP39 phrase lengths use different entropy sizes and include a checksum. Validate and independently verify the recovery phrase, derived fingerprint, and first receiving address with a second trusted implementation before relying on funds.
 - This is experimental software and has not been independently audited. Do not treat a successful app build as a security audit.
 
 ## Build environment
@@ -75,7 +87,7 @@ upstream licenses and vendor terms before redistribution.
 6. ZXing QR Code library: https://github.com/zxing/zxing
 7. Android ClipboardManager documentation: https://developer.android.com/reference/android/content/ClipboardManager
 8. Android WindowManager secure-window flag documentation: https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE
-
+
 ## Current Android APK releases
 
 Download the latest signed Android applications:
