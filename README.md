@@ -17,7 +17,7 @@ The fee selection for automatic PSBT creation uses a fee rate in sat/vbyte. Revi
 ## Features
 
 - Generates a 21-word English BIP39 recovery phrase from 224 bits of cryptographically secure random entropy.
-- Validates a manually entered 21-word BIP39 phrase and its checksum before deriving wallet data.
+- Validates manually entered 12-, 15-, 18-, 21-, or 24-word BIP39 recovery phrases and their checksums before deriving wallet data.
 - Optional BIP39 passphrase field is placed directly below the recovery phrase field.
 - Recovery phrase entry has the same prefix-based BIP39 English word suggestion behavior as the Knettermans XBT Signer: type at least two letters of a word and choose from matching canonical words. Suggestions are drawn from the bundled `embit` BIP39 English list.
 - Derives the BIP32 master fingerprint, BIP84 account xpub at `m/84'/0'/0'`, and native SegWit receiving addresses at `m/84'/0'/0'/0/index`.
