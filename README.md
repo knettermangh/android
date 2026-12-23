@@ -2,6 +2,18 @@
 
 A new Android Studio project in the Knettermans offline XBT wallet suite. This beta builds on the earlier offline generator prototypes and Version 1 project, with a reordered recovery/passphrase layout, BIP39 word suggestions, clipboard actions, and a combined public-wallet QR format intended for import into the Knettermans Watch-Only XBT Wallet.
 
+## Recent updates across the Knettermans Android wallet suite
+
+The latest signed APK release includes important recovery-phrase, watch-only transaction, and QR/PSBT improvements:
+
+- **BIP39 recovery phrase compatibility:** the apps now accept and validate standard English recovery phrases containing **12, 15, 18, 21, or 24 words**, including checksum validation. This is especially important for users restoring an existing 12- or 24-word wallet; do not assume every app generates every supported phrase length.
+- **Automatic UTXO selection in the Watch-Only Wallet:** when creating an unsigned PSBT, users can enter the amount to send and let the app select UTXOs automatically. It selects the oldest available UTXOs first until the amount plus the estimated fee is covered. Manual UTXO selection remains available.
+- **Animated QR export:** unsigned PSBT QR export advances through its frames automatically, with Play/Pause controls and a frame indicator.
+- **Smaller unsigned PSBT QR payloads:** verified full previous transactions are removed where possible to reduce the exported PSBT size and make animated QR transfer more practical.
+- **Signed PSBT QR import:** QR decoding supports the signed PSBT format returned by the offline signer, allowing the signed transaction to be imported back into the Watch-Only Wallet for review and broadcast.
+
+The fee selection for automatic PSBT creation uses a fee rate in sat/vbyte. Review the resulting transaction and fee before signing or broadcasting. Always verify recovery phrases and transaction details carefully.
+
 ## Features
 
 - Generates a 21-word English BIP39 recovery phrase from 224 bits of cryptographically secure random entropy.
@@ -75,7 +87,7 @@ upstream licenses and vendor terms before redistribution.
 6. ZXing QR Code library: https://github.com/zxing/zxing
 7. Android ClipboardManager documentation: https://developer.android.com/reference/android/content/ClipboardManager
 8. Android WindowManager secure-window flag documentation: https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE
-
+
 ## Current Android APK releases
 
 Download the latest signed Android applications:
