@@ -75,3 +75,13 @@ upstream licenses and vendor terms before redistribution.
 6. ZXing QR Code library: https://github.com/zxing/zxing
 7. Android ClipboardManager documentation: https://developer.android.com/reference/android/content/ClipboardManager
 8. Android WindowManager secure-window flag documentation: https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE
+
+## Current Android APK releases
+
+Download the latest signed Android applications:
+
+- [Knettermans Offline Signer APK](./knettermansofflinesigner.apk) - [Signing certificate](./knettermansofflinesigner.pem)
+- [Knettermans Wallet Generator APK](./knettermanswalletgenerator.apk) - [Signing certificate](./knettermanswalletgenerator.pem)
+- [Knettermans Watch Only Wallet APK](./knettermanswatchonlywallet.apk) - [Signing certificate](./knettermanswatchonlywallet.pem)
+
+[SHA-256 checksums](./SHA256SUMS.txt) are provided to verify downloaded APK files.
